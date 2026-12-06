@@ -216,6 +216,8 @@ export function DrivingCourseNavigation({ course }: DrivingCourseNavigationProps
 
   return (
     <div className="w-full space-y-6">
+      <div className={isStandaloneTest ? "" : "grid gap-6 xl:grid-cols-[minmax(0,1fr)_280px] xl:items-start"}>
+      <div className="space-y-6">
       {/* Site-header-style nav bar — logo + text links, hidden while a test tab is open */}
       {!isStandaloneTest && (
         <nav className="flex flex-wrap items-center gap-x-6 gap-y-3 bg-background px-4 py-3 sm:px-6">
@@ -568,6 +570,36 @@ export function DrivingCourseNavigation({ course }: DrivingCourseNavigationProps
           </div>
         </div>
       )}
+      </div>
+
+      {!isStandaloneTest && (
+        <aside className="xl:sticky xl:top-[96px] xl:self-start">
+          <div className="rounded-3xl border border-border bg-card p-4 shadow-sm">
+            <p className="px-2 pb-3 text-sm font-bold text-card-foreground">Course navigation</p>
+            <div className="space-y-1.5">
+              {navItems.map((item) => {
+                const Icon = item.icon;
+                return (
+                  <button
+                    key={item.id}
+                    type="button"
+                    onClick={() => setActiveTab(item.id)}
+                    className={`flex w-full items-center gap-2.5 rounded-xl border px-3 py-2.5 text-left text-sm font-medium transition ${
+                      activeTab === item.id
+                        ? "border-red-700 bg-red-700/5 text-red-700"
+                        : "border-border text-foreground hover:bg-muted/40"
+                    }`}
+                  >
+                    <Icon className="h-4 w-4 shrink-0" />
+                    {item.label}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        </aside>
+      )}
+      </div>
 
       {/* Ask AI — floating button + modal, not a nav link */}
       {!isStandaloneTest && (

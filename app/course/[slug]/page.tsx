@@ -299,7 +299,7 @@ export default async function CoursePage(props: CoursePageProps) {
               </section>
             </div>
 
-            <aside className="lg:sticky lg:top-[96px] lg:-mt-[360px] lg:self-start">
+            <aside className="order-first lg:order-none lg:sticky lg:top-[96px] lg:-mt-[360px] lg:self-start">
               <div className="overflow-hidden rounded-3xl border border-border bg-card text-card-foreground shadow-2xl">
                 <Link
                   href={`/learn/${course.slug}`}
