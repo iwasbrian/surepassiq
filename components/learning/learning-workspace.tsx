@@ -42,9 +42,9 @@ type ContentTabType = "overview" | "assessment" | "notes" | "discussion" | "revi
 
 const contentTabs: { id: ContentTabType; label: string; icon: typeof BookOpenText }[] = [
   { id: "overview", label: "Overview", icon: BookOpenText },
-  { id: "assessment", label: "Assessment", icon: Sparkles },
+  { id: "discussion", label: "Q&A", icon: MessageSquare },
+  { id: "assessment", label: "Tests", icon: Sparkles },
   { id: "notes", label: "Notes", icon: NotebookPen },
-  { id: "discussion", label: "Discussion", icon: MessageSquare },
   { id: "reviews", label: "Reviews", icon: Star },
 ];
 
@@ -173,112 +173,46 @@ export function LearningWorkspace({ course }: LearningWorkspaceProps) {
     return null;
   }
 
+  const activeLessonImage = selectedLesson.media?.[0]?.imageUrl ?? course.image;
+
   return (
-    <div className="grid gap-6 xl:grid-cols-[280px_minmax(0,1fr)]">
-      <aside className="space-y-4">
-        <Card>
-          <CardHeader>
-            <CardTitle className="flex items-center gap-2 text-base">
-              <BookOpenText className="h-4 w-4 text-primary" />
-              Course progress
-            </CardTitle>
-          </CardHeader>
-          <CardContent className="space-y-4">
-            <div>
-              <div className="mb-2 flex items-center justify-between text-sm">
-                <span>{progress}% complete</span>
-                <span className="text-muted-foreground">
-                  {courseState?.completedLessonIds.length ?? 0}/{getLessonCount(course)} lessons
-                </span>
-              </div>
-              <Progress value={progress} />
-            </div>
-            <div className="rounded-xl border border-border bg-muted/40 p-3 text-sm">
-              <p className="font-medium text-foreground">Assessment</p>
-              <p className="mt-1 text-muted-foreground">
-                {passedAssessment
-                  ? `Passed at ${bestAttempt?.score ?? 0}%`
-                  : `${course.assessment.passMark}% required to unlock completion`}
-              </p>
-            </div>
-            {complete && (
-              <div className="rounded-xl border border-primary/20 bg-primary/5 p-3 text-sm">
-                <div className="flex items-center gap-2 font-medium text-foreground">
-                  <Award className="h-4 w-4 text-primary" />
-                  Certificate unlocked
-                </div>
-                <p className="mt-1 text-muted-foreground">
-                  You have completed every lesson and passed the final assessment.
-                </p>
-              </div>
-            )}
-          </CardContent>
-        </Card>
+    <div className="grid gap-6 xl:grid-cols-[minmax(0,1fr)_340px]">
+      <Card className="overflow-hidden">
+        {/* Screenport — Udemy-style video player area above the tab bar */}
+        <div className="relative aspect-video w-full bg-black">
+          <Image
+            src={activeLessonImage}
+            alt={selectedLesson.title}
+            fill
+            className="object-cover opacity-80"
+            sizes="(max-width: 1280px) 100vw, 70vw"
+          />
+          <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-black/40">
+            <span className="flex h-16 w-16 items-center justify-center rounded-full bg-white/95 text-foreground shadow-lg">
+              <PlayCircle className="h-8 w-8" />
+            </span>
+            <span className="text-sm font-semibold text-white">
+              {selectedLesson.kind} · {selectedLesson.durationMinutes} min
+            </span>
+          </div>
+          <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 to-transparent p-4">
+            <p className="text-xs font-medium uppercase tracking-wide text-white/70">Now playing</p>
+            <p className="text-lg font-semibold text-white">{selectedLesson.title}</p>
+          </div>
+        </div>
 
-        <Card>
-          <CardHeader>
-            <CardTitle className="text-base">Curriculum</CardTitle>
-          </CardHeader>
-          <CardContent className="space-y-4">
-            {course.modules.map((module) => (
-              <div key={module.id} className="space-y-2">
-                <div>
-                  <p className="text-sm font-semibold text-foreground">{module.title}</p>
-                  <p className="text-xs text-muted-foreground">{module.summary}</p>
-                </div>
-                <div className="space-y-2">
-                  {module.lessons.map((lesson) => {
-                    const completed = courseState?.completedLessonIds.includes(lesson.id);
-
-                    return (
-                      <button
-                        key={lesson.id}
-                        type="button"
-                        onClick={() => {
-                          setActiveLessonId(lesson.id);
-                          setLastVisitedLesson(course.slug, lesson.id);
-                        }}
-                        className={`flex w-full items-start gap-3 rounded-xl border px-3 py-3 text-left transition ${
-                          selectedLessonId === lesson.id
-                            ? "border-primary bg-primary/5"
-                            : "border-border hover:bg-muted/40"
-                        }`}
-                      >
-                        {completed ? (
-                          <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
-                        ) : (
-                          <Circle className="mt-0.5 h-4 w-4 shrink-0 text-muted-foreground" />
-                        )}
-                        <div className="min-w-0">
-                          <p className="text-sm font-medium text-foreground">{lesson.title}</p>
-                          <p className="text-xs text-muted-foreground">
-                            {lesson.kind} · {lesson.durationMinutes} min
-                          </p>
-                        </div>
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
-            ))}
-          </CardContent>
-        </Card>
-      </aside>
-
-      <Card>
         <CardHeader className="space-y-3">
           <div className="flex flex-wrap items-center gap-2">
             <Badge variant="secondary">{course.category}</Badge>
             <Badge variant="outline">{course.subcategory}</Badge>
             <Badge variant="outline">{course.level}</Badge>
           </div>
-          <div className="space-y-2">
-            <p className="text-sm text-muted-foreground">Active lesson</p>
+          <div className="space-y-1">
             <CardTitle className="text-2xl">{selectedLesson.title}</CardTitle>
             <p className="text-muted-foreground">{selectedLesson.summary}</p>
           </div>
 
-          {/* Udemy-style content tab bar, with the course progress shown alongside it */}
+          {/* Udemy-style horizontal tab bar below the player */}
           <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border pt-3">
             <div className="flex flex-wrap gap-1.5">
               {contentTabs.map((tab) => {
@@ -709,6 +643,103 @@ export function LearningWorkspace({ course }: LearningWorkspaceProps) {
           )}
         </CardContent>
       </Card>
+
+      {/* Course content — vertical curriculum column with completion ticks, Udemy-style */}
+      <aside className="space-y-4">
+        <Card>
+          <CardHeader className="space-y-3">
+            <CardTitle className="text-base">Course content</CardTitle>
+            <div className="flex items-center justify-between text-xs text-muted-foreground">
+              <span>
+                {courseState?.completedLessonIds.length ?? 0}/{getLessonCount(course)} lessons
+              </span>
+              <span>{progress}% complete</span>
+            </div>
+            <Progress value={progress} />
+          </CardHeader>
+          <CardContent className="max-h-[70vh] space-y-4 overflow-y-auto">
+            {course.modules.map((module) => (
+              <div key={module.id} className="space-y-2">
+                <div>
+                  <p className="text-sm font-semibold text-foreground">{module.title}</p>
+                  <p className="text-xs text-muted-foreground">{module.summary}</p>
+                </div>
+                <div className="space-y-1.5">
+                  {module.lessons.map((lesson) => {
+                    const completed = courseState?.completedLessonIds.includes(lesson.id);
+
+                    return (
+                      <button
+                        key={lesson.id}
+                        type="button"
+                        onClick={() => {
+                          setActiveLessonId(lesson.id);
+                          setLastVisitedLesson(course.slug, lesson.id);
+                        }}
+                        className={`flex w-full items-start gap-3 rounded-xl border px-3 py-2.5 text-left transition ${
+                          selectedLessonId === lesson.id
+                            ? "border-primary bg-primary/5"
+                            : "border-border hover:bg-muted/40"
+                        }`}
+                      >
+                        {completed ? (
+                          <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
+                        ) : (
+                          <Circle className="mt-0.5 h-4 w-4 shrink-0 text-muted-foreground" />
+                        )}
+                        <div className="min-w-0">
+                          <p className="text-sm font-medium text-foreground">{lesson.title}</p>
+                          <p className="text-xs text-muted-foreground">
+                            {lesson.kind} · {lesson.durationMinutes} min
+                          </p>
+                        </div>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            ))}
+
+            {/* Exercises — the course's final assessment, surfaced like a curriculum item */}
+            <div className="space-y-2 border-t border-border pt-4">
+              <p className="text-sm font-semibold text-foreground">Exercises</p>
+              <button
+                type="button"
+                onClick={() => setActiveContentTab("assessment")}
+                className={`flex w-full items-start gap-3 rounded-xl border px-3 py-2.5 text-left transition ${
+                  activeContentTab === "assessment"
+                    ? "border-primary bg-primary/5"
+                    : "border-border hover:bg-muted/40"
+                }`}
+              >
+                {passedAssessment ? (
+                  <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
+                ) : (
+                  <Circle className="mt-0.5 h-4 w-4 shrink-0 text-muted-foreground" />
+                )}
+                <div className="min-w-0">
+                  <p className="text-sm font-medium text-foreground">{course.assessment.title}</p>
+                  <p className="text-xs text-muted-foreground">
+                    {course.assessment.questions.length} questions · {course.assessment.passMark}% to pass
+                  </p>
+                </div>
+              </button>
+            </div>
+
+            {complete && (
+              <div className="rounded-xl border border-primary/20 bg-primary/5 p-3 text-sm">
+                <div className="flex items-center gap-2 font-medium text-foreground">
+                  <Award className="h-4 w-4 text-primary" />
+                  Certificate unlocked
+                </div>
+                <p className="mt-1 text-muted-foreground">
+                  You have completed every lesson and passed the final assessment.
+                </p>
+              </div>
+            )}
+          </CardContent>
+        </Card>
+      </aside>
     </div>
   );
 }

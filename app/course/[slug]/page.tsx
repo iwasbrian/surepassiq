@@ -47,65 +47,69 @@ export default async function CoursePage(props: CoursePageProps) {
       <Header />
 
       <main className="flex-1">
-        <section className="mx-auto max-w-7xl px-4 py-10 lg:px-6 lg:py-12">
-          <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_380px]">
-            <div className="space-y-10">
-              {/* Hero — dark panel, same grid row as the enroll card so it sits above the fold like Udemy's */}
-              <div className="rounded-3xl bg-foreground p-6 text-background sm:p-8 lg:p-10">
-                <nav className="mb-4 flex items-center gap-2 text-sm text-background/70">
-                  <Link href="/" className="hover:text-background">
-                    Home
-                  </Link>
-                  <span>/</span>
-                  <Link
-                    href={`/categories/${getCourseCategorySlug(course.category)}`}
-                    className="hover:text-background"
-                  >
-                    {course.category}
-                  </Link>
-                  <span>/</span>
-                  <span className="text-background">{course.subcategory}</span>
-                </nav>
+        {/* Hero — full-bleed dark banner spanning the entire viewport, like Udemy's course page */}
+        <section className="relative left-1/2 right-1/2 -mx-[50vw] w-screen bg-foreground text-background">
+          <div className="mx-auto max-w-7xl px-4 py-10 lg:px-6 lg:py-14">
+            <div className="max-w-3xl lg:pr-[420px]">
+              <nav className="mb-4 flex items-center gap-2 text-sm text-background/70">
+                <Link href="/" className="hover:text-background">
+                  Home
+                </Link>
+                <span>/</span>
+                <Link
+                  href={`/categories/${getCourseCategorySlug(course.category)}`}
+                  className="hover:text-background"
+                >
+                  {course.category}
+                </Link>
+                <span>/</span>
+                <span className="text-background">{course.subcategory}</span>
+              </nav>
 
-                <h1 className="text-4xl font-bold leading-tight">{course.title}</h1>
-                <p className="mt-4 text-lg text-background/75">
-                  {course.description}
-                </p>
+              <h1 className="text-4xl font-bold leading-tight">{course.title}</h1>
+              <p className="mt-4 text-lg text-background/75">
+                {course.description}
+              </p>
 
-                <div className="mt-4 flex flex-wrap gap-2">
-                  {course.bestseller && <Badge>Certified</Badge>}
-                  {course.featured && <Badge variant="secondary">Featured path</Badge>}
-                  <Badge variant="outline" className="border-background/20 text-background">
-                    {course.level}
-                  </Badge>
-                </div>
-
-                <p className="mt-4 text-sm text-background/70">
-                  Created by{" "}
-                  <span className="font-semibold text-background">{course.instructor.name}</span>
-                </p>
-
-                <div className="mt-3 flex flex-wrap items-center gap-4 text-sm text-background/70">
-                  <span className="inline-flex items-center gap-1">
-                    <Star className="h-4 w-4 fill-current text-yellow-400" />
-                    {course.rating.toFixed(1)} ({course.reviewsCount.toLocaleString()} reviews)
-                  </span>
-                  <span className="inline-flex items-center gap-1">
-                    <Users className="h-4 w-4" />
-                    {course.studentsCount.toLocaleString()} learners
-                  </span>
-                  <span className="inline-flex items-center gap-1">
-                    <Clock className="h-4 w-4" />
-                    {course.duration}
-                  </span>
-                  <span className="inline-flex items-center gap-1">
-                    <Globe className="h-4 w-4" />
-                    {course.language}
-                  </span>
-                  <span>Last updated {course.lastUpdated}</span>
-                </div>
+              <div className="mt-4 flex flex-wrap gap-2">
+                {course.bestseller && <Badge>Certified</Badge>}
+                {course.featured && <Badge variant="secondary">Featured path</Badge>}
+                <Badge variant="outline" className="border-background/20 text-background">
+                  {course.level}
+                </Badge>
               </div>
 
+              <p className="mt-4 text-sm text-background/70">
+                Created by{" "}
+                <span className="font-semibold text-background">{course.instructor.name}</span>
+              </p>
+
+              <div className="mt-3 flex flex-wrap items-center gap-4 text-sm text-background/70">
+                <span className="inline-flex items-center gap-1">
+                  <Star className="h-4 w-4 fill-current text-yellow-400" />
+                  {course.rating.toFixed(1)} ({course.reviewsCount.toLocaleString()} reviews)
+                </span>
+                <span className="inline-flex items-center gap-1">
+                  <Users className="h-4 w-4" />
+                  {course.studentsCount.toLocaleString()} learners
+                </span>
+                <span className="inline-flex items-center gap-1">
+                  <Clock className="h-4 w-4" />
+                  {course.duration}
+                </span>
+                <span className="inline-flex items-center gap-1">
+                  <Globe className="h-4 w-4" />
+                  {course.language}
+                </span>
+                <span>Last updated {course.lastUpdated}</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section className="mx-auto max-w-7xl px-4 pb-10 lg:px-6 lg:pb-12">
+          <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_380px]">
+            <div className="space-y-10 pt-10 lg:pt-12">
               <section className="rounded-3xl border border-border bg-card p-6 shadow-sm">
                 <h2 className="text-2xl font-semibold text-card-foreground">
                   What you&apos;ll learn
@@ -293,7 +297,7 @@ export default async function CoursePage(props: CoursePageProps) {
               </section>
             </div>
 
-            <aside className="lg:sticky lg:top-[96px] lg:self-start">
+            <aside className="lg:sticky lg:top-[96px] lg:-mt-[360px] lg:self-start">
               <div className="overflow-hidden rounded-3xl border border-border bg-card text-card-foreground shadow-2xl">
                 <Link
                   href={`/learn/${course.slug}`}
