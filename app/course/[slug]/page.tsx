@@ -326,7 +326,48 @@ export default async function CoursePage(props: CoursePageProps) {
                     </p>
                   </div>
 
+                  <ul className="space-y-2.5 text-sm text-card-foreground">
+                    <li className="flex items-center gap-2.5">
+                      <Globe className="h-4 w-4 shrink-0 text-muted-foreground" />
+                      Access on mobile and desktop
+                    </li>
+                    <li className="flex items-center gap-2.5">
+                      <Award className="h-4 w-4 shrink-0 text-muted-foreground" />
+                      Certificate of completion
+                    </li>
+                    <li className="flex items-center gap-2.5">
+                      <CheckCircle2 className="h-4 w-4 shrink-0 text-muted-foreground" />
+                      Cancel anytime
+                    </li>
+                  </ul>
+
                   <CourseActions courseSlug={course.slug} isPractical={isPractical} />
+
+                  <div className="space-y-2.5 border-t border-border pt-5 text-sm">
+                    <p className="font-semibold text-card-foreground">This course includes:</p>
+                    <div className="flex items-center gap-2.5 text-muted-foreground">
+                      <Clock className="h-4 w-4 shrink-0" />
+                      {course.duration} on-demand content
+                    </div>
+                    <div className="flex items-center gap-2.5 text-muted-foreground">
+                      <BookOpenText className="h-4 w-4 shrink-0" />
+                      {course.lectures} {isPractical ? "hands-on" : "guided"} lessons
+                    </div>
+                    {course.resources.length > 0 && (
+                      <div className="flex items-center gap-2.5 text-muted-foreground">
+                        <FileText className="h-4 w-4 shrink-0" />
+                        {course.resources.length} downloadable resources
+                      </div>
+                    )}
+                    <div className="flex items-center gap-2.5 text-muted-foreground">
+                      <Laptop className="h-4 w-4 shrink-0" />
+                      Full lifetime access
+                    </div>
+                    <div className="flex items-center gap-2.5 text-muted-foreground">
+                      <Award className="h-4 w-4 shrink-0" />
+                      30-day money-back guarantee
+                    </div>
+                  </div>
                 </div>
               </div>
             </aside>

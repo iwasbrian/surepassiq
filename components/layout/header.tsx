@@ -155,7 +155,7 @@ export function Header() {
               <Link href="/login">Log in</Link>
             </Button>
             <Button
-              className="h-10 rounded-sm bg-foreground px-4 text-sm font-bold text-background hover:bg-foreground/90"
+              className="h-10 rounded-sm bg-[#19196F] px-4 text-sm font-bold text-white hover:bg-[#19196F]/90"
               asChild
             >
               <Link href="/signup">Sign up</Link>
@@ -242,7 +242,7 @@ export function Header() {
                   Log in
                 </Link>
               </Button>
-              <Button className="h-10 w-full rounded-sm bg-foreground font-bold text-background" asChild>
+              <Button className="h-10 w-full rounded-sm bg-[#19196F] font-bold text-white" asChild>
                 <Link href="/signup" onClick={() => setIsMenuOpen(false)}>
                   Sign up
                 </Link>
