@@ -9,9 +9,11 @@ import { PopularSkillsSection } from "@/components/home/popular-skills-section";
 import { StudentCTASection } from "@/components/home/student-cta-section";
 import { HomeGate } from "@/components/home/home-gate";
 import { MemberHome } from "@/components/home/member-home";
-import { courses, trendingCourseSlugs, type Course } from "@/constants";
+import { trendingCourseSlugs, type Course } from "@/constants";
+import { getAllCourses } from "@/lib/admin-courses";
 
-export default function HomePage() {
+export default async function HomePage() {
+  const courses = await getAllCourses();
   const trendingCourses = trendingCourseSlugs.map((slug) =>
     courses.find((course) => course.slug === slug),
   ).filter((course): course is Course => Boolean(course));
@@ -22,7 +24,7 @@ export default function HomePage() {
 
       <main className="flex-1">
         <HomeGate
-          memberHome={<MemberHome />}
+          memberHome={<MemberHome courses={courses} />}
           marketingHome={
             <>
               <HeroSection />

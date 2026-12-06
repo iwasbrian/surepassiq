@@ -3,8 +3,9 @@ import { Footer } from "@/components/layout/footer";
 import { Header } from "@/components/layout/header";
 import { CourseGrid } from "@/components/courses/course-grid";
 import { CatalogToolbar } from "@/components/courses/catalog-toolbar";
-import { categories, courses } from "@/constants";
+import { categories } from "@/constants";
 import { filterCourses, getFirstValue, sortCourses } from "@/lib/catalog";
+import { getAllCourses } from "@/lib/admin-courses";
 
 interface CategoriesPageProps {
   searchParams: Promise<{ [key: string]: string | string[] | undefined }>;
@@ -12,6 +13,7 @@ interface CategoriesPageProps {
 
 export default async function CategoriesPage(props: CategoriesPageProps) {
   const searchParams = await props.searchParams;
+  const courses = await getAllCourses();
   const filteredCourses = sortCourses(
     filterCourses(courses, {
       query: getFirstValue(searchParams.query),

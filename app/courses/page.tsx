@@ -3,8 +3,8 @@ import { Footer } from "@/components/layout/footer";
 import { Header } from "@/components/layout/header";
 import { CourseGrid } from "@/components/courses/course-grid";
 import { CourseNavigationTabs } from "@/components/courses/course-navigation-tabs";
-import { courses } from "@/constants";
 import { Badge } from "@/components/ui/badge";
+import { getAllCourses } from "@/lib/admin-courses";
 
 interface CoursesPageProps {
   searchParams: Promise<{ [key: string]: string | string[] | undefined }>;
@@ -12,6 +12,7 @@ interface CoursesPageProps {
 
 export default async function CoursesPage(props: CoursesPageProps) {
   const searchParams = await props.searchParams;
+  const courses = await getAllCourses();
   const activeSlug = typeof searchParams.slug === "string" ? searchParams.slug : undefined;
   
   // Find active course or default to the first essential course

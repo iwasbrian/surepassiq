@@ -22,6 +22,7 @@ import { CourseNavigationTabs } from "@/components/courses/course-navigation-tab
 import { PracticalCourseSummary } from "@/components/courses/practical-course-summary";
 import { courses } from "@/constants";
 import { getCourseCategorySlug, getRatingDistribution } from "@/lib/catalog";
+import { getAllCourses } from "@/lib/admin-courses";
 
 interface CoursePageProps {
   params: Promise<{ slug: string }>;
@@ -29,13 +30,14 @@ interface CoursePageProps {
 
 export default async function CoursePage(props: CoursePageProps) {
   const { slug } = await props.params;
-  const course = courses.find((item) => item.slug === slug);
+  const allCourses = await getAllCourses();
+  const course = allCourses.find((item) => item.slug === slug);
 
   if (!course) {
     notFound();
   }
 
-  const relatedCourses = courses
+  const relatedCourses = allCourses
     .filter((item) => item.category === course.category && item.slug !== course.slug)
     .slice(0, 4);
   const isPractical = course.category === "Practical Trades";

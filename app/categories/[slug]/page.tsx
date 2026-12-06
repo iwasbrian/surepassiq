@@ -6,8 +6,9 @@ import { Footer } from "@/components/layout/footer";
 import { Header } from "@/components/layout/header";
 import { CourseGrid } from "@/components/courses/course-grid";
 import { CatalogToolbar } from "@/components/courses/catalog-toolbar";
-import { categories, courses } from "@/constants";
+import { categories } from "@/constants";
 import { filterCourses, getFirstValue, sortCourses } from "@/lib/catalog";
+import { getAllCourses } from "@/lib/admin-courses";
 
 interface CategoryPageProps {
   params: Promise<{ slug: string }>;
@@ -23,6 +24,7 @@ export default async function CategoryPage(props: CategoryPageProps) {
     notFound();
   }
 
+  const courses = await getAllCourses();
   const categoryCourses = courses.filter((course) => course.category === category.name);
   const filteredCourses = sortCourses(
     filterCourses(categoryCourses, {

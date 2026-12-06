@@ -4,14 +4,14 @@ import Image from "next/image";
 import Link from "next/link";
 import { PlayCircle, Trophy } from "lucide-react";
 import { useUser } from "@clerk/nextjs";
-import { categories, courses } from "@/constants";
+import { categories, type Course } from "@/constants";
 import { useLearner } from "@/components/learning/learner-provider";
 import { SkillCourseCard } from "@/components/courses/skill-course-card";
 import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
 import { getCourseProgressPercent } from "@/lib/learner-store";
 
-export function MemberHome() {
+export function MemberHome({ courses }: { courses: Course[] }) {
   const { user } = useUser();
   const { enrolledCourses, getCourseState } = useLearner();
 

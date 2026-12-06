@@ -8,7 +8,7 @@ import {
   type ReactNode,
 } from "react";
 import { useUser } from "@clerk/nextjs";
-import { categories, courses, type Course } from "@/constants";
+import { categories, type Course } from "@/constants";
 import {
   LEARNER_STORAGE_KEY,
   buildAchievements,
@@ -100,7 +100,13 @@ function appendNotification(
   };
 }
 
-export function LearnerProvider({ children }: { children: ReactNode }) {
+export function LearnerProvider({
+  children,
+  courses,
+}: {
+  children: ReactNode;
+  courses: Course[];
+}) {
   const [state, setState] = useState<LearnerPlatformState>(
     createDefaultLearnerState(),
   );

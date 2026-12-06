@@ -1,9 +1,10 @@
 import { notFound } from "next/navigation";
-import { courses } from "@/constants";
+import { courses as staticCourses } from "@/constants";
 import { Footer } from "@/components/layout/footer";
 import { Header } from "@/components/layout/header";
 import { LearningWorkspace } from "@/components/learning/learning-workspace";
 import { DrivingCourseNavigation } from "@/components/courses/driving-course-navigation";
+import { getAllCourses } from "@/lib/admin-courses";
 
 interface LearnPageProps {
   params: Promise<{ slug: string }>;
@@ -11,6 +12,7 @@ interface LearnPageProps {
 
 export default async function LearnPage(props: LearnPageProps) {
   const { slug } = await props.params;
+  const courses = await getAllCourses();
   const course = courses.find((item) => item.slug === slug);
 
   if (!course) {
@@ -59,5 +61,5 @@ export default async function LearnPage(props: LearnPageProps) {
 }
 
 export async function generateStaticParams() {
-  return courses.map((course) => ({ slug: course.slug }));
+  return staticCourses.map((course) => ({ slug: course.slug }));
 }

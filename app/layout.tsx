@@ -3,6 +3,7 @@ import { Geist, Geist_Mono } from 'next/font/google'
 import { Analytics } from "@vercel/analytics/next";
 import { ClerkProvider } from "@clerk/nextjs";
 import { LearnerProvider } from "@/components/learning/learner-provider";
+import { getAllCourses } from "@/lib/admin-courses";
 import "./globals.css";
 
 const geist = Geist({
@@ -37,16 +38,18 @@ export const metadata: Metadata = {
   },
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const courses = await getAllCourses();
+
   return (
     <ClerkProvider>
       <html lang="en" className={`bg-background ${geist.variable} ${geistMono.variable}`}>
         <body className="font-sans antialiased">
-          <LearnerProvider>{children}</LearnerProvider>
+          <LearnerProvider courses={courses}>{children}</LearnerProvider>
           {process.env.NODE_ENV === "production" && <Analytics />}
         </body>
       </html>

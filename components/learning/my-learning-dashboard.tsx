@@ -4,7 +4,7 @@ import { useDeferredValue, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { Award, Bell, Bookmark, PlayCircle, Search, Sparkles, Trophy } from "lucide-react";
-import { courses } from "@/constants";
+import type { Course } from "@/constants";
 import { useLearner } from "@/components/learning/learner-provider";
 import { PointsSummaryCard } from "@/components/community/points-summary-card";
 import { Button } from "@/components/ui/button";
@@ -22,7 +22,7 @@ const tabs = [
   { id: "completed", label: "Completed" },
 ] as const;
 
-export function MyLearningDashboard() {
+export function MyLearningDashboard({ courses }: { courses: Course[] }) {
   const {
     achievements,
     enrolledCourses,
